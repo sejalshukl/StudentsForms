@@ -1,0 +1,32 @@
+{% extends "studentpre/base.html" %}
+{% block left-content %}
+<h1>candidates details</h1>
+<p class="float-end">Application No.{{ candidate.stu_id }}</p>
+<p>Name: {{ candidate.stu_name }}</p>
+<p>Surname: {{ candidate.stu_surname }}</p>
+<p>Email: {{ candidate.stu_email }}</p>
+<p>Phone: {{ candidate.stu_phone }}</p>
+<p>Address: {{ candidate.stu_address }}</p>
+<p>State: {{ candidate.stu_state }}</p>
+<p>City: {{ candidate.stu_city }}</p>
+<p>Country: {{ candidate.stu_country }}</p>
+<p>Pin: {{ candidate.pin }}</p>
+<p>Mobile Number: {{ candidate.mobile_number }}</p>
+<p>Profile Image:
+	{% if candidate.profile_image %}
+		<img src="{{ candidate.profile_image.url }}" alt="Profile Image" style="max-width:200px; max-height:200px;">
+	{% else %}
+		No image uploaded
+	{% endif %}
+</p>
+<p>My File:
+	{% if candidate.my_file %}
+		<a href="{{ candidate.my_file.url }}" target="_blank">Download</a>
+	{% else %}
+		No file uploaded
+	{% endif %}
+</p>
+<p>Date of Birth: {{ candidate.stu_dob }}</p>
+<p>Gender: {{ candidate.gender }}</p>
+<p>Locality: {{ candidate.locality }}</p>
+{% endblock left-content %}
